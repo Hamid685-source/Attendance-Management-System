@@ -373,21 +373,6 @@ Possible future improvements include:
 
 ---
 
-# 📸 Screenshots
-
-Add screenshots of your application here.
-
-Example:
-
-```markdown
-![Dashboard](screenshots/dashboard.png)
-
-![Attendance](screenshots/attendance.png)
-```
-
-You can create a `screenshots` folder and place your project screenshots inside it.
-
----
 
 # 👨‍💻 Author
 
