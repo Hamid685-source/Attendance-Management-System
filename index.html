@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Attendance Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-block">
+      <span class="brand-mark">AMS</span>
+      <div>
+        <h1>Attendance Management System</h1>
+        <p id="apiStatus">Checking database connection...</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <div class="user-panel" id="userPanel" style="display: none;">
+        <span id="userBanner">Welcome, Teacher</span>
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+      <button id="refreshBtn" class="ghost">Refresh</button>
+    </div>
+  </header>
+
+  <!-- Login/Signup Panel -->
+  <div id="authContainer" class="layout auth-layout" style="display: none;">
+    <div class="panel auth-panel">
+      <div class="auth-tabs">
+        <button id="showLoginTab" class="auth-tab active" type="button">Login</button>
+        <button id="showRegisterTab" class="auth-tab" type="button">Create Account</button>
+      </div>
+      
+      <!-- Login Form -->
+      <form id="loginForm" class="form-panel">
+        <h2>Teacher Login</h2>
+        <label>Email<input id="loginEmail" type="email" required placeholder="teacher1@example.com"></label>
+        <label>Password<input id="loginPassword" type="password" required placeholder="Enter password"></label>
+        <button type="submit">Log In</button>
+      </form>
+      
+      <!-- Register Form -->
+      <form id="registerForm" class="form-panel" style="display: none;">
+        <h2>Create Teacher Account</h2>
+        <label>Full Name<input id="registerName" required placeholder="Dr. Alice Smith"></label>
+        <label>Email<input id="registerEmail" type="email" required placeholder="teacher@school.com"></label>
+        <label>Password<input id="registerPassword" type="password" required placeholder="Enter password"></label>
+        <label>Subject Taught<input id="registerSubject" required placeholder="Mathematics"></label>
+        <label>Department<input id="registerDepartment" placeholder="Science"></label>
+        <label>Phone<input id="registerPhone" placeholder="03000000000"></label>
+        <button type="submit">Sign Up</button>
+      </form>
+    </div>
+  </div>
+
+  <main class="layout" id="mainLayout" style="display: none;">
+    <nav class="tabs" aria-label="Application sections">
+      <button class="tab active" data-view="dashboard">Dashboard</button>
+      <button class="tab" data-view="students">Students</button>
+      <button class="tab" data-view="attendance">Attendance</button>
+      <button class="tab" data-view="reports">Reports</button>
+    </nav>
+
+    <section id="dashboard" class="view active">
+      <div class="stats">
+        <article class="stat">
+          <div class="stat-info">
+            <span>Total Students</span>
+            <strong id="totalStudents">0</strong>
+          </div>
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          </div>
+        </article>
+        <article class="stat">
+          <div class="stat-info">
+            <span>Total Classes</span>
+            <strong id="totalClasses">0</strong>
+          </div>
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          </div>
+        </article>
+        <article class="stat">
+          <div class="stat-info">
+            <span>Marked Today</span>
+            <strong id="markedToday">0</strong>
+          </div>
+          <div class="stat-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+        </article>
+      </div>
+      <div class="panel">
+        <div class="panel-head compact">
+          <h2>Today</h2>
+          <span class="date-pill" id="todayText"></span>
+        </div>
+      </div>
+    </section>
+
+    <section id="students" class="view">
+      <div class="split">
+        <form id="studentForm" class="panel form-panel">
+          <h2>Add Student</h2>
+          <input type="hidden" id="studentId">
+          <label>Name<input id="studentName" required placeholder="Student name"></label>
+          <label>Roll No<input id="rollNo" required placeholder="CS-A-001"></label>
+          <label>Email<input id="email" type="email" placeholder="student@example.com"></label>
+          <label>Phone<input id="phone" placeholder="03000000000"></label>
+          <label>Class<select id="studentClass" required></select></label>
+          <div class="actions">
+            <button type="submit">Save Student</button>
+            <button type="button" id="clearStudent" class="ghost">Clear</button>
+          </div>
+        </form>
+
+        <form id="classForm" class="panel form-panel">
+          <h2>Add Class</h2>
+          <label>Class Name<input id="className" required placeholder="BS Computer Science"></label>
+          <label>Section<input id="section" placeholder="A"></label>
+          <button type="submit">Save Class</button>
+        </form>
+      </div>
+
+      <div class="panel table-panel">
+        <div class="panel-head">
+          <h2>Students</h2>
+          <select id="studentFilter"></select>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Class</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
+            <tbody id="studentsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="attendance" class="view">
+      <div class="panel controls">
+        <label>Date<input id="attendanceDate" type="date"></label>
+        <label>Class<select id="attendanceClass"></select></label>
+        <button id="loadAttendance">Load</button>
+        <button id="saveAttendance">Save Attendance</button>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Status</th><th>Remarks</th></tr></thead>
+            <tbody id="attendanceTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="reports" class="view">
+      <div class="panel controls">
+        <label>From<input id="reportFrom" type="date"></label>
+        <label>To<input id="reportTo" type="date"></label>
+        <label>Class<select id="reportClass"></select></label>
+        <button id="loadReport">Generate</button>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Roll No</th><th>Name</th><th>Class</th><th>Present</th><th>Absent</th><th>Late</th><th>Excused</th><th>%</th></tr></thead>
+            <tbody id="reportTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
